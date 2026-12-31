@@ -4,12 +4,11 @@ env:
   REGISTRY: docker.io
   IMAGE_NAME: ${{ secrets.DOCKER_USERNAME }}/python-template
 
+# deploy#1364 / deploy#1377: public template repository, so GitHub-hosted by necessity (the self-hosted runner group refuses
+# public repositories). Pushes to main and dev only, no pull_request runs. A repository made from this template should use
+# [self-hosted, general] / [self-hosted, docker] if it is private.
 on:
   push:
-    branches:
-      - main
-      - dev
-  pull_request:
     branches:
       - main
       - dev
